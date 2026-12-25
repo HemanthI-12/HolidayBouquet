@@ -1,6 +1,6 @@
 import { flowers, greenery, backgrounds, arrangements, bases, friends, occasions, templates,
     maxFlowers, spreadLimits, textLimits } from "./options.js";
-import { emptyCard, saveCard, loadCard } from "./card.js";
+import { emptyCard, saveCard, shareCard, loadCard } from "./card.js";
 import { drawBouquet, setBackground } from "./bouquet.js";
 import { drawFriends } from "./friends.js";
 import { makeDraggable, loadMask } from "./drag.js";
@@ -217,12 +217,24 @@ function startBuilder(){
         action(saveCard(card));
     };
     makeButton("#send-buttons", "Preview card", withLink((link) => window.open(link, "_blank")));
-    makeButton("#send-buttons", "Copy link", withLink(async (link) => {
+    const getLink = async (longLink) => {
         try {
-            await navigator.clipboard.writeText(link);
-            say("Link copied.");
+            return {link: await shareCard(card), short: true};
         } catch {
-            say("Your browser blocked copying. Use Preview card, then copy the address from the new tab.");
+            return {link: longLink, short: false};
+        }
+    };
+    makeButton("#send-buttons", "Copy link", withLink(async (longLink) => {
+        say("Making your link...");
+        const made = getLink(longLink);
+        try {
+            const text = made.then(({link}) => new Blob([link], {type: "text/plain"}));
+            await navigator.clipboard.write([new ClipboardItem({"text/plain": text})]);
+            say((await made).short
+                ? "Link copied. Anyone with the link can read the card."
+                : "Couldn't make a short link, so a long one was copied. Text messages may break it.");
+        } catch {
+            say(`Your browser blocked copying. Here's the link: ${(await made).link}`);
         }
     }));
     const savePicture = async () => {
@@ -257,7 +269,10 @@ function startBuilder(){
             email("I made you a bouquet. The picture is attached.");
         }, "Now attach bouquet-card.png from your downloads to the email."));
     } else {
-        makeButton("#send-buttons", "Email", withLink((link) => email(`I made you a bouquet. Open it here:\n\n${link}`)));
+        makeButton("#send-buttons", "Email", withLink(async (longLink) => {
+            const {link} = await getLink(longLink);
+            email(`I made you a bouquet. Open it here:\n\n${link}`);
+        }));
     }
 
     makeDraggable(stage, find("#bouquet"), () => drawn, renderflowers, () => {
@@ -283,12 +298,12 @@ function startCard(){
     sealEnvelope();
 }
 
-const received = loadCard();
+const received = await loadCard();
 if (received) {
     card = received;
     startCard();
 } else {
     startBuilder();
-    if (location.hash.length > 1) say("That card link is incomplete or damaged, so here's the bouquet builder instead.");
+    if (location.hash.length > 1 || location.search.includes("c=")) say("That card couldn't be found, or its link is incomplete, so here's the bouquet builder instead.");
 }
 window.addEventListener("hashchange", () => location.reload());

@@ -1,7 +1,9 @@
 {
   "name": "bouquet",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "preview_urls": false,
   "workers_dev": true,
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  "kv_namespaces": [{ "binding": "CARDS" }]
 }

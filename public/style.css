@@ -151,6 +151,10 @@ input[type="range"] {
     font-size: 14px;
 }
 
+#status {
+    overflow-wrap: anywhere;
+}
+
 #status:empty {
     display: none;
 }

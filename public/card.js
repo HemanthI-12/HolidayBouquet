@@ -89,6 +89,25 @@ export function saveCard(card){
     return `${location.origin}${location.pathname}#${encodeCard(card)}`;
 }
 
-export function loadCard(){
-    return decodeCard(location.hash.slice(1));
+let lastShared = {};
+export async function shareCard(card){
+    const text = JSON.stringify(card);
+    if (lastShared.text !== text) {
+        const response = await fetch("/api/cards", {method: "POST", body: text});
+        if (!response.ok) throw new Error("Could not save the card");
+        const {id} = await response.json();
+        lastShared = {text: text, link: `${location.origin}/?c=${id}`};
+    }
+    return lastShared.link;
+}
+
+export async function loadCard(){
+    const id = new URLSearchParams(location.search).get("c");
+    if (!id) return decodeCard(location.hash.slice(1));
+    try {
+        const response = await fetch(`/api/cards/${encodeURIComponent(id)}`);
+        return response.ok ? cleanCard(await response.json()) : null;
+    } catch {
+        return null;
+    }
 }
