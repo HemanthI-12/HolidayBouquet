@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Clara's Boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg id="stage" viewBox="0 0 800 1000" role="img" aria-label="The bouquet">
+        <g id="bouquet"></g>
+        <g id="friends"></g>
+    </svg>
+
+    <!-- The builder -->
+    <div id="controls" hidden>
+        <p id="status" role="status"></p>
+        <p class="note">A learning project, not a real shop. For the proper site, use <a href="https://makebouquet.com/studio/" target="_blank" rel="noopener">MakeBouquet</a>.</p>
+
+        <section>
+            <h2>Start from a template</h2>
+            <div id="templates" class="row"></div>
+        </section>
+
+        <section>
+            <h2>Flowers <span id="count"></span></h2>
+            <div id="flower-buttons" class="tiles"></div>
+            <p class="note">Drag flowers and greenery on the bouquet to move them.</p>
+            <div id="edit-buttons" class="row"></div>
+        </section>
+
+        <section>
+            <h2>Greenery</h2>
+            <label class="check"><input type="checkbox" id="tuck"> Tuck new greenery in among the flowers</label>
+            <div id="greenery-buttons" class="tiles"></div>
+        </section>
+
+        <section>
+            <h2>Arrangement</h2>
+            <div id="arrangements" class="row"></div>
+            <label>Flower spread <input type="range" id="spread" step="0.05"></label>
+            <label>Greenery spread <input type="range" id="greenSpread" step="0.05"></label>
+        </section>
+
+        <section>
+            <h2>Container</h2>
+            <div id="bases" class="row"></div>
+        </section>
+
+        <section>
+            <h2>Background</h2>
+            <div id="swatches" class="row"></div>
+        </section>
+
+        <section>
+            <h2>Little friends</h2>
+            <div id="friend-buttons" class="row"></div>
+        </section>
+
+        <section>
+            <h2>Occasion</h2>
+            <div id="occasions" class="row"></div>
+        </section>
+
+        <section>
+            <h2>Letter</h2>
+            <label>To <input id="to" autocomplete="off"></label>
+            <label>Message <textarea id="message" rows="4"></textarea></label>
+            <label>From <input id="from" autocomplete="off"></label>
+            <div id="preview" class="letter" hidden>
+                <p class="letter-to"></p>
+                <p class="letter-message"></p>
+                <p class="letter-from"></p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Send</h2>
+            <div id="send-buttons" class="row"></div>
+        </section>
+
+        <section>
+            <h2>About and credits</h2>
+            <p class="note">This is a fun, non-commercial experiment I made to learn web development. It isn't a real product or service.</p>
+            <p class="note">The flower and greenery pictures come from <a href="https://makebouquet.com/studio/" target="_blank" rel="noopener">MakeBouquet</a>. All credit for them goes to MakeBouquet and its artists. I didn't make them and don't claim any rights to them.</p>
+            <p class="note">This site isn't affiliated with or endorsed by MakeBouquet. To make a bouquet on the proper site, go to <a href="https://makebouquet.com/studio/" target="_blank" rel="noopener">makebouquet.com/studio</a>.</p>
+        </section>
+    </div>
+
+    <!-- What the recipient sees -->
+    <button id="envelope" type="button" hidden>
+        <svg viewBox="0 0 300 260" aria-hidden="true">
+            <rect x="10" y="80" width="280" height="170" rx="8" fill="#e9d5b5"/>
+            <rect class="note-paper" x="30" y="90" width="240" height="140" rx="4" fill="#fffdf8"/>
+            <path d="M 10 90 L 150 180 L 290 90 V 242 Q 290 250 282 250 H 18 Q 10 250 10 242 Z" fill="#f6e8cf"/>
+            <path d="M 14 248 L 125 165 M 286 248 L 175 165" stroke="#dcc49c" stroke-width="2"/>
+            <path class="envelope-flap" d="M 10 86 Q 10 80 18 80 H 282 Q 290 80 290 86 L 150 186 Z" fill="#efdcbb" stroke="#dcc49c" stroke-width="2"/>
+            <circle class="seal" cx="150" cy="172" r="21" fill="#a3182b"/>
+        </svg>
+        <span id="envelope-name"></span>
+        <span class="hint">Tap to open</span>
+    </button>
+
+    <main id="received" hidden>
+        <h1 id="greeting" tabindex="-1"></h1>
+        <div id="received-letter" class="letter">
+            <p class="letter-to"></p>
+            <p class="letter-message"></p>
+            <p class="letter-from"></p>
+        </div>
+        <a href="./">Make your own bouquet</a>
+        <p class="note credit">Flower pictures from <a href="https://makebouquet.com/studio/" target="_blank" rel="noopener">MakeBouquet</a>. This card is from a personal learning project that isn't affiliated with them.</p>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
